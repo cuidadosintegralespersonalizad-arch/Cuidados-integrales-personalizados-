@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuidados Integrales Personalizados - Enfermería, Fisioterapia y Bienestar a Domicilio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c5f4f;
+            --primary-light: #4a8371;
+            --accent: #d4a373;
+            --accent-light: #e8c4a0;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --bg-cream: #faf8f5;
+            --bg-white: #ffffff;
+            --shadow: rgba(44, 95, 79, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.7;
+            background: var(--bg-cream);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 80px 20px 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, 30px) scale(1.1); }
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+            line-height: 1.2;
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+            opacity: 0.95;
+            animation: slideDown 1s ease-out 0.3s backwards;
+        }
+
+        /* Servicios */
+        .servicios {
+            padding: 80px 20px;
+            background: var(--bg-white);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .servicio-card {
+            background: var(--bg-cream);
+            padding: 40px 30px;
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .servicio-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px var(--shadow);
+            border-color: var(--accent-light);
+        }
+
+        .servicio-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .servicio-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .servicio-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .servicio-card p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Valores */
+        .valores {
+            padding: 80px 20px;
+            background: linear-gradient(to bottom, var(--bg-cream), var(--bg-white));
+        }
+
+        .valores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .valor-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .valor-item:hover {
+            transform: scale(1.05);
+        }
+
+        .valor-item h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin: 15px 0 10px;
+        }
+
+        .valor-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Contacto */
+        .contacto {
+            padding: 80px 20px;
+            background: var(--bg-white);
+        }
+
+        .contacto-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contacto-items {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .contacto-item {
+            flex: 1;
+            min-width: 250px;
+            padding: 30px;
+            background: var(--bg-cream);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .contacto-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .contacto-item:hover .contacto-icon {
+            color: var(--accent-light);
+        }
+
+        .contacto-item:hover h4,
+        .contacto-item:hover a {
+            color: white;
+        }
+
+        .contacto-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .contacto-item h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .contacto-item a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+
+            header p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .servicios-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contacto-items {
+                flex-direction: column;
+            }
+        }
+
+        /* Botón flotante de WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 32px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #20ba5a;
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* Botones de compartir */
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+        }
+
+        .share-btn-facebook {
+            background: linear-gradient(135deg, #1877f2, #0d5dbf);
+        }
+
+        .share-btn-facebook:hover {
+            background: linear-gradient(135deg, #0d5dbf, #1877f2);
+        }
+
+        .share-btn-google {
+            background: linear-gradient(135deg, #db4437, #c1351d);
+        }
+
+        .share-btn-google:hover {
+            background: linear-gradient(135deg, #c1351d, #db4437);
+        }
+
+        .share-btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #20ba5a);
+        }
+
+        .share-btn-whatsapp:hover {
+            background: linear-gradient(135deg, #20ba5a, #25d366);
+        }
+
+        .share-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Animaciones de entrada */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .servicio-card {
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .servicio-card:nth-child(1) { animation-delay: 0.1s; }
+        .servicio-card:nth-child(2) { animation-delay: 0.2s; }
+        .servicio-card:nth-child(3) { animation-delay: 0.3s; }
+        .servicio-card:nth-child(4) { animation-delay: 0.4s; }
+        .servicio-card:nth-child(5) { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Cuidados Integrales Personalizados</h1>
+            <p>Tu salud y bienestar en manos expertas. Atención profesional de enfermería, fisioterapia y cuidados personalizados en la comodidad de tu hogar.</p>
+        </div>
+    </header>
+
+    <section class="servicios">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            
+            <div class="servicios-grid">
+                <div class="servicio-card">
+                    <span class="servicio-icon">🩺</span>
+                    <h3>Enfermería General</h3>
+                    <p>Atención profesional de enfermería con cuidados especializados adaptados a tus necesidades. Administración de medicamentos, curaciones, control de signos vitales y más.</p>
+                </div>
+
+                <div class="servicio-card">
+                    <span class="servicio-icon">🏥</span>
+                    <h3>Acompañamiento Hospitalario</h3>
+                    <p>Acompañamiento y cuidado de pacientes en hospitales y centros médicos. Apoyo constante durante internaciones y tratamientos.</p>
+                </div>
+
+                <div class="servicio-card">
+                    <span class="servicio-icon">🏠</span>
+                    <h3>Cuidados a Domicilio</h3>
+                    <p>Atención integral en la comodidad de tu hogar. Cuidado personalizado para personas mayores, pacientes en recuperación o con necesidades especiales.</p>
+                </div>
+
+                <div class="servicio-card">
+                    <span class="servicio-icon">💪</span>
+                    <h3>Fisioterapia de Rehabilitación</h3>
+                    <p>Sesiones de fisioterapia básica para recuperación post-operatoria, lesiones deportivas y rehabilitación funcional adaptada a cada paciente.</p>
+                </div>
+
+                <div class="servicio-card">
+                    <span class="servicio-icon">⚖️</span>
+                    <h3>Control de Peso y Masajes</h3>
+                    <p>Programas personalizados de control de peso con seguimiento profesional. Masajes terapéuticos y relajantes a domicilio para tu bienestar integral.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="valores">
+        <div class="container">
+            <h2 class="section-title">¿Por Qué Elegirnos?</h2>
+            
+            <div class="valores-grid">
+                <div class="valor-item">
+                    <div class="valor-icon">✨</div>
+                    <h4>Atención Personalizada</h4>
+                    <p>Cada paciente es único y merece un cuidado diseñado especialmente para sus necesidades</p>
+                </div>
+
+                <div class="valor-item">
+                    <div class="valor-icon">👨‍⚕️</div>
+                    <h4>Profesionales Calificados</h4>
+                    <p>Equipo de enfermeros y fisioterapeutas con experiencia y formación continua</p>
+                </div>
+
+                <div class="valor-item">
+                    <div class="valor-icon">🕐</div>
+                    <h4>Disponibilidad</h4>
+                    <p>Horarios flexibles adaptados a tu rutina y disponibilidad cuando nos necesites</p>
+                </div>
+
+                <div class="valor-item">
+                    <div class="valor-icon">❤️</div>
+                    <h4>Calidez Humana</h4>
+                    <p>Tratamos a cada paciente con el respeto, cariño y dignidad que merece</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Tu Salud es Nuestra Prioridad</h2>
+            <p>Contáctanos hoy mismo y descubre cómo podemos ayudarte a mejorar tu calidad de vida</p>
+        </div>
+    </section>
+
+    <section class="contacto" id="contacto">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            
+            <div class="contacto-content">
+                <p style="font-size: 1.1rem; color: var(--text-light); margin-bottom: 20px;">
+                    Estamos aquí para atenderte. Comunícate con nosotros y te responderemos a la brevedad.
+                </p>
+
+                <div class="contacto-items">
+                    <div class="contacto-item">
+                        <div class="contacto-icon">📱</div>
+                        <h4>Teléfono</h4>
+                        <a href="tel:+59898337563">098 337 563</a>
+                    </div>
+
+                    <div class="contacto-item">
+                        <div class="contacto-icon">✉️</div>
+                        <h4>Email</h4>
+                        <a href="mailto:cuidadosintegralespersonalizad@gmail.com">cuidadosintegralespersonalizad@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Comparte Nuestra Página</h2>
+            <p>Ayúdanos a llegar a más personas que necesiten nuestros servicios de cuidado</p>
+            
+            <div class="share-buttons">
+                <a href="https://www.facebook.com/sharer/sharer.php?u=TU_URL_AQUI" target="_blank" class="share-btn share-btn-facebook">
+                    <span class="share-icon">📘</span>
+                    Compartir en Facebook
+                </a>
+                
+                <a href="https://wa.me/?text=Conoce%20Cuidados%20Integrales%20Personalizados%20-%20Servicios%20de%20enfermería,%20fisioterapia%20y%20cuidados%20a%20domicilio%20TU_URL_AQUI" target="_blank" class="share-btn share-btn-whatsapp">
+                    <span class="share-icon">💬</span>
+                    Compartir por WhatsApp
+                </a>
+                
+                <a href="mailto:?subject=Cuidados%20Integrales%20Personalizados&body=Te%20comparto%20esta%20página%20de%20servicios%20de%20cuidado%20profesional:%20TU_URL_AQUI" class="share-btn share-btn-google">
+                    <span class="share-icon">📧</span>
+                    Compartir por Email
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Cuidados Integrales Personalizados. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botón flotante de WhatsApp -->
+    <a href="https://wa.me/59898337563?text=Hola,%20me%20gustaría%20consultar%20sobre%20sus%20servicios%20de%20cuidados%20integrales" class="whatsapp-float" target="_blank" title="Contáctanos por WhatsApp">
+        💬
+    </a>
+</body>
+</html>
